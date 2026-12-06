@@ -6,6 +6,7 @@
     <meta property="og:title" content="SPECIAL DELIVERY: You're Invited!">
     <meta property="og:description" content="Tap to open your official White Elephant Party invitation...">
     <title>White Elephant Party Invitation</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>">
     <style>
         * {
             box-sizing: border-box;
@@ -24,8 +25,6 @@
             width: 100vw;
             height: 100vh;
         }
-
-        /* Floating Final Envelope */
         #envelope-container {
             position: fixed;
             top: -150px;
@@ -38,7 +37,6 @@
             z-index: 10;
             filter: drop-shadow(0 10px 8px rgba(0,0,0,0.3));
         }
-
         .envelope {
             width: 100%;
             height: 100%;
@@ -51,7 +49,6 @@
             align-items: center;
             justify-content: center;
         }
-
         .envelope::before {
             content: '';
             position: absolute;
@@ -62,7 +59,6 @@
             border-top: 50px solid #e8e0cf;
             z-index: 2;
         }
-
         .envelope-stamp {
             position: absolute;
             top: 8px;
@@ -73,7 +69,6 @@
             border: 2px dashed #fff;
             z-index: 1;
         }
-
         .envelope-text {
             margin-top: 25px;
             font-size: 11px;
@@ -85,7 +80,6 @@
             padding: 2px 5px;
             transform: rotate(-5deg);
         }
-
         @keyframes floatDown {
             0% { top: -120px; transform: translateX(-50%) rotate(0deg); }
             25% { top: 15%; transform: translateX(-20%) rotate(15deg); }
@@ -93,13 +87,10 @@
             75% { top: 55%; transform: translateX(-30%) rotate(10deg); }
             100% { top: 68%; transform: translateX(-50%) rotate(-3deg); }
         }
-
         .floating {
             display: block !important;
             animation: floatDown 3.5s ease-in-out forwards;
         }
-
-        /* Invitation Card Modal */
         #invitation-modal {
             position: fixed;
             top: 0;
@@ -116,12 +107,10 @@
             z-index: 20;
             padding: 15px;
         }
-
         #invitation-modal.open {
             opacity: 1;
             pointer-events: auto;
         }
-
         .invite-card {
             background: #fffdf9;
             max-width: 450px;
@@ -137,11 +126,9 @@
             transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             text-align: center;
         }
-
         #invitation-modal.open .invite-card {
             transform: scale(1);
         }
-
         .airmail-border {
             height: 10px;
             width: 100%;
@@ -159,7 +146,6 @@
             margin-bottom: 12px;
             border-radius: 2px;
         }
-
         .stamp-badge {
             display: inline-block;
             color: #DA291C;
@@ -172,14 +158,12 @@
             transform: rotate(-2deg);
             margin-bottom: 8px;
         }
-
         h1 {
             color: #004B87;
             font-size: 1.65rem;
             margin-bottom: 12px;
             line-height: 1.2;
         }
-
         .details-box {
             background: #f0f4f8;
             border-radius: 8px;
@@ -188,13 +172,11 @@
             text-align: left;
             border-left: 4px solid #DA291C;
         }
-
         .details-box p {
             margin: 5px 0;
             font-size: 0.98rem;
             color: #222;
         }
-
         .story-text {
             font-size: 0.95rem;
             line-height: 1.45;
@@ -202,7 +184,6 @@
             margin-bottom: 12px;
             text-align: left;
         }
-
         .highlight-box {
             background: #fff3cd;
             border: 1px dashed #d39e00;
@@ -213,13 +194,11 @@
             color: #664d03;
             font-size: 0.92rem;
         }
-
         .rsvp-section {
             margin-top: 8px;
             padding-top: 12px;
             border-top: 1px solid #e0e0e0;
         }
-
         .rsvp-title {
             font-size: 1.05rem;
             font-weight: 800;
@@ -227,14 +206,12 @@
             margin-bottom: 10px;
             text-transform: uppercase;
         }
-
         .rsvp-buttons {
             display: flex;
             gap: 10px;
             justify-content: center;
             flex-wrap: wrap;
         }
-
         .btn-rsvp {
             flex: 1;
             min-width: 140px;
@@ -247,23 +224,19 @@
             cursor: pointer;
             transition: transform 0.15s ease;
         }
-
         .btn-rsvp:active {
             transform: scale(0.96);
         }
-
         .btn-yes {
             background-color: #2E7D32;
             color: #ffffff;
             border: 2px solid #1B5E20;
         }
-
         .btn-no {
             background-color: #f5f5f5;
             color: #424242;
             border: 2px solid #bdbdbd;
         }
-
         .replay-btn {
             margin-top: 16px;
             background: none;
@@ -280,7 +253,6 @@
 
     <canvas id="scene"></canvas>
 
-    <!-- Final Falling Letter -->
     <div id="envelope-container" onclick="openInvite()">
         <div class="envelope">
             <div class="envelope-stamp"></div>
@@ -288,7 +260,6 @@
         </div>
     </div>
 
-    <!-- Invitation Popup -->
     <div id="invitation-modal">
         <div class="invite-card">
             <div class="airmail-border"></div>
@@ -323,12 +294,266 @@
     </div>
 
     <script>
-        // ==========================================
         // REPLACE WITH YOUR 10-DIGIT PHONE NUMBER:
-        const HOST_PHONE = "8018609569";
-        // ==========================================
+        const HOST_PHONE = "5551234567";
 
         function setupRsvpLinks() {
             const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
             const sep = isIOS ? '&' : '?';
             const yesMsg = encodeURIComponent("RSVP YES! Count us in for the White Elephant Party on 1/15/2027!");
+            const noMsg = encodeURIComponent("RSVP NO: Sorry, we won't be able to make it to the White Elephant Party.");
+
+document.getElementById('rsvp-yes-link').href = "sms:" + HOST_PHONE + sep + "body=" + yesMsg;
+document.getElementById('rsvp-no-link').href = "sms:" + HOST_PHONE + sep + "body=" + noMsg;
+}
+const canvas = document.getElementById('scene');
+const ctx = canvas.getContext('2d');
+const envelopeEl = document.getElementById('envelope-container');
+const modalEl = document.getElementById('invitation-modal');
+let width = window.innerWidth || document.documentElement.clientWidth || 360;
+let height = window.innerHeight || document.documentElement.clientHeight || 640;
+let groundY = height * 0.78;
+let startTime = 0;
+let packages = [];
+let cloudX = 0;
+let finalLetterTriggered = false;
+let inviteOpened = false;
+function resize() {
+width = canvas.width = window.innerWidth || document.documentElement.clientWidth || 360;
+height = canvas.height = window.innerHeight || document.documentElement.clientHeight || 640;
+groundY = height * 0.78;
+}
+window.addEventListener('resize', resize);
+let truck = {
+x: -200,
+y: 0,
+speed: 3,
+angle: 0,
+state: 'calm',
+bounce: 0
+};
+function resetState() {
+resize();
+startTime = Date.now();
+truck = {
+x: -180,
+y: groundY - 75,
+speed: Math.max(2.5, width / 280),
+angle: 0,
+state: 'calm',
+bounce: 0
+};
+packages = [];
+finalLetterTriggered = false;
+inviteOpened = false;
+envelopeEl.classList.remove('floating');
+envelopeEl.style.display = 'none';
+modalEl.classList.remove('open');
+}
+function spawnPackage(x, y, isLetter) {
+packages.push({
+x: x,
+y: y,
+vx: (Math.random() - 0.7) * 8,
+vy: -Math.random() * 8 - 3,
+angle: Math.random() * Math.PI * 2,
+vAngle: (Math.random() - 0.5) * 0.3,
+isLetter: isLetter,
+w: isLetter ? 24 : 26 + Math.random() * 14,
+h: isLetter ? 15 : 22 + Math.random() * 12,
+landed: false
+});
+}
+function drawBackground() {
+let skyGrad = ctx.createLinearGradient(0, 0, 0, groundY);
+skyGrad.addColorStop(0, '#56CCF2');
+skyGrad.addColorStop(1, '#B2EBF2');
+ctx.fillStyle = skyGrad;
+ctx.fillRect(0, 0, width, groundY);
+ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+cloudX = (cloudX + 0.3) % (width + 200);
+drawCloud(cloudX - 100, height * 0.15, 1);
+drawCloud((cloudX + width * 0.5) % (width + 200) - 100, height * 0.25, 0.8);
+ctx.fillStyle = '#4CAF50';
+ctx.fillRect(0, groundY - 10, width, height - groundY + 10);
+ctx.fillStyle = '#424242';
+ctx.fillRect(0, groundY, width, height * 0.14);
+ctx.fillStyle = '#FFD54F';
+for (let i = 0; i < width; i += 60) {
+ctx.fillRect(i, groundY + (height * 0.065), 30, 5);
+}
+const spacing = 260;
+for (let x = 60; x < width; x += spacing) {
+ctx.fillStyle = '#FFE0B2';
+ctx.fillRect(x, groundY - 95, 80, 75);
+ctx.fillStyle = '#D84315';
+ctx.beginPath();
+ctx.moveTo(x - 10, groundY - 95);
+ctx.lineTo(x + 40, groundY - 135);
+ctx.lineTo(x + 90, groundY - 95);
+ctx.fill();
+ctx.fillStyle = '#5D4037';
+ctx.fillRect(x + 105, groundY - 35, 5, 35);
+ctx.fillStyle = '#1565C0';
+ctx.fillRect(x + 98, groundY - 45, 20, 12);
+}
+}
+function drawCloud(x, y, scale) {
+ctx.save();
+ctx.translate(x, y);
+ctx.scale(scale, scale);
+ctx.beginPath();
+ctx.arc(0, 0, 25, 0, Math.PI * 2);
+ctx.arc(25, -10, 30, 0, Math.PI * 2);
+ctx.arc(55, 0, 25, 0, Math.PI * 2);
+ctx.fill();
+ctx.restore();
+}
+function drawTruck(t) {
+ctx.save();
+ctx.translate(t.x + 70, t.y + 40 + t.bounce);
+ctx.rotate(t.angle);
+ctx.translate(-70, -40);
+if (t.state === 'postal') {
+ctx.fillStyle = '#B0BEC5';
+ctx.fillRect(-15, 10, 15, 50);
+}
+ctx.fillStyle = '#FFFFFF';
+ctx.strokeStyle = '#333333';
+ctx.lineWidth = 2;
+ctx.fillRect(0, 5, 110, 65);
+ctx.strokeRect(0, 5, 110, 65);
+ctx.fillRect(105, 28, 35, 42);
+ctx.strokeRect(105, 28, 35, 42);
+ctx.fillStyle = '#004B87';
+ctx.fillRect(2, 45, 136, 8);
+ctx.fillStyle = '#DA291C';
+ctx.fillRect(2, 53, 136, 4);
+ctx.fillStyle = '#E1F5FE';
+ctx.fillRect(72, 12, 32, 28);
+ctx.strokeRect(72, 12, 32, 28);
+ctx.fillStyle = '#004B87';
+ctx.fillRect(78, 14, 18, 6);
+ctx.fillRect(88, 18, 12, 2);
+ctx.fillStyle = (t.state === 'mad' || t.state === 'postal') ? '#FF5252' : '#FFCC80';
+ctx.beginPath();
+ctx.arc(87, 27, 8, 0, Math.PI * 2);
+ctx.fill();
+if (t.state === 'mad' || t.state === 'postal') {
+ctx.strokeStyle = '#000000';
+ctx.lineWidth = 2;
+ctx.beginPath();
+ctx.moveTo(85, 23);
+ctx.lineTo(92, 26);
+ctx.stroke();
+ctx.fillStyle = '#FF1744';
+ctx.font = 'bold 20px sans-serif';
+ctx.fillText('!', 76, 8);
+if (t.state === 'postal') {
+ctx.fillText('!@#%', 92, 6);
+}
+}
+ctx.fillStyle = '#212121';
+ctx.beginPath();
+ctx.arc(30, 72, 14, 0, Math.PI * 2);
+ctx.arc(112, 72, 14, 0, Math.PI * 2);
+ctx.fill();
+ctx.fillStyle = '#BDBDBD';
+ctx.beginPath();
+ctx.arc(30, 72, 6, 0, Math.PI * 2);
+ctx.arc(112, 72, 6, 0, Math.PI * 2);
+ctx.fill();
+ctx.restore();
+}
+function updateAndDrawPackages() {
+for (let i = 0; i < packages.length; i++) {
+let p = packages[i];
+if (!p.landed) {
+p.x += p.vx;
+p.y += p.vy;
+p.vy += 0.45;
+p.angle += p.vAngle;
+if (p.y >= groundY + 15) {
+p.y = groundY + 15 + Math.random() * 15;
+p.landed = true;
+p.angle = (Math.random() - 0.5) * 0.4;
+}
+}
+ctx.save();
+ctx.translate(p.x, p.y);
+ctx.rotate(p.angle);
+if (p.isLetter) {
+ctx.fillStyle = '#FFFFFF';
+ctx.strokeStyle = '#999999';
+ctx.lineWidth = 1;
+ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+ctx.strokeRect(-p.w/2, -p.h/2, p.w, p.h);
+ctx.beginPath();
+ctx.moveTo(-p.w/2, -p.h/2);
+ctx.lineTo(0, 2);
+ctx.lineTo(p.w/2, -p.h/2);
+ctx.stroke();
+} else {
+ctx.fillStyle = '#D7A86E';
+ctx.strokeStyle = '#8D6E63';
+ctx.lineWidth = 1.5;
+ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+ctx.strokeRect(-p.w/2, -p.h/2, p.w, p.h);
+ctx.fillStyle = '#EFEBE9';
+ctx.fillRect(-p.w/2, -3, p.w, 6);
+}
+ctx.restore();
+}
+}
+function triggerFinalLetter() {
+if (finalLetterTriggered) return;
+finalLetterTriggered = true;
+envelopeEl.classList.add('floating');
+setTimeout(function() {
+if (!inviteOpened) {
+openInvite();
+}
+}, 4600);
+}
+function openInvite() {
+inviteOpened = true;
+modalEl.classList.add('open');
+}
+function replayAnimation() {
+resetState();
+}
+function loop() {
+const elapsed = (Date.now() - startTime) / 1000;
+drawBackground();
+if (elapsed < 2.2) {
+truck.state = 'calm';
+truck.x += truck.speed;
+truck.bounce = Math.sin(elapsed * 15) * 1.5;
+if (Math.abs(elapsed - 1.2) < 0.04) {
+spawnPackage(truck.x + 80, truck.y + 30, true);
+}
+} else if (elapsed < 3.4) {
+truck.state = 'mad';
+truck.bounce = Math.sin(elapsed * 60) * 3;
+truck.angle = Math.sin(elapsed * 40) * 0.04;
+} else if (truck.x < width + 220) {
+truck.state = 'postal';
+truck.x += truck.speed * 2.6;
+truck.bounce = Math.sin(elapsed * 45) * 10;
+truck.angle = Math.sin(elapsed * 25) * 0.18;
+if (Math.random() < 0.45) {
+spawnPackage(truck.x, truck.y + 35, Math.random() > 0.5);
+}
+} else {
+truck.state = 'gone';
+triggerFinalLetter();
+}
+updateAndDrawPackages();
+if (truck.state !== 'gone') {
+drawTruck(truck);
+}
+requestAnimationFrame(loop);
+}
+setupRsvpLinks();
+resetState();
+loop();
