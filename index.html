@@ -3,8 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta property="og:title" content="SPECIAL DELIVERY: You are Invited!">
-<meta property="og:description" content="Tap to open your official White Elephant Party invitation...">
+<meta property="og:title" content="SPECIAL DELIVERY: White Elephant Party!">
+<meta property="og:description" content="Tap to open your official invitation for 1/15/2027 at The Kitchen Residence...">
+<meta property="og:image" content="https://jdkitchen.github.io/White-Elephant-2026/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <title>White Elephant Party Invitation</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>">
 <style>
@@ -38,11 +41,13 @@ h1 { color: #004B87; font-size: 1.65rem; margin-bottom: 12px; line-height: 1.2; 
 .rsvp-section { margin-top: 8px; padding-top: 12px; border-top: 1px solid #e0e0e0; }
 .rsvp-title { font-size: 1.05rem; font-weight: 800; color: #DA291C; margin-bottom: 10px; text-transform: uppercase; }
 .rsvp-buttons { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-.btn-rsvp { flex: 1; min-width: 140px; padding: 12px 14px; border-radius: 8px; font-size: 0.95rem; font-weight: 700; text-decoration: none; display: inline-block; cursor: pointer; transition: transform 0.15s ease; }
-.btn-rsvp:active { transform: scale(0.96); }
+.btn-action { flex: 1; min-width: 135px; padding: 12px 14px; border-radius: 8px; font-size: 0.95rem; font-weight: 700; text-decoration: none; display: inline-block; cursor: pointer; transition: transform 0.15s ease; border: none; font-family: inherit; }
+.btn-action:active { transform: scale(0.96); }
 .btn-yes { background-color: #2E7D32; color: #ffffff; border: 2px solid #1B5E20; }
 .btn-no { background-color: #f5f5f5; color: #424242; border: 2px solid #bdbdbd; }
-.replay-btn { margin-top: 16px; background: none; color: #004B87; border: 1px solid #004B87; padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; cursor: pointer; }
+.btn-cal { width: 100%; margin-top: 10px; background-color: #004B87; color: #ffffff; border: 2px solid #003366; }
+#desktop-note { display: none; margin-top: 8px; font-size: 0.82rem; color: #555; background: #eee; padding: 6px 10px; border-radius: 6px; }
+.replay-btn { margin-top: 14px; background: none; color: #004B87; border: 1px solid #004B87; padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -68,23 +73,63 @@ h1 { color: #004B87; font-size: 1.65rem; margin-bottom: 12px; line-height: 1.2; 
     <div class="rsvp-section">
       <div class="rsvp-title">If you’re able to come RSVP ASAP!</div>
       <div class="rsvp-buttons">
-        <a id="rsvp-yes-link" class="btn-rsvp btn-yes" href="#">✅ YES! We're in!</a>
-        <a id="rsvp-no-link" class="btn-rsvp btn-no" href="#">❌ Can't make it</a>
+        <button type="button" class="btn-action btn-yes" onclick="sendRsvp('yes')">✅ YES! We're in!</button>
+        <button type="button" class="btn-action btn-no" onclick="sendRsvp('no')">❌ Can't make it</button>
       </div>
+      <button type="button" class="btn-action btn-cal" onclick="downloadCalendar()">📅 Add to Calendar (1/15/2027)</button>
+      <div id="desktop-note"></div>
     </div>
-    <button class="replay-btn" onclick="replayAnimation()">↻ Replay Animation</button>
+    <button type="button" class="replay-btn" onclick="replayAnimation()">↻ Replay Animation</button>
   </div>
 </div>
 <script>
 const HOST_PHONE = "8018609569";
 
-function setupRsvpLinks() {
+function sendRsvp(choice) {
   var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+  var isAndroid = /Android/.test(navigator.userAgent);
   var sep = isIOS ? '&' : '?';
-  var yesMsg = encodeURIComponent("RSVP YES! Count us in for the White Elephant Party on 1/15/2027!");
-  var noMsg = encodeURIComponent("RSVP NO: Sorry, we won't be able to make it to the White Elephant Party.");
-  document.getElementById('rsvp-yes-link').href = "sms:" + HOST_PHONE + sep + "body=" + yesMsg;
-  document.getElementById('rsvp-no-link').href = "sms:" + HOST_PHONE + sep + "body=" + noMsg;
+  var msg = choice === 'yes'
+    ? "RSVP YES! Count us in for the White Elephant Party on 1/15/2027!"
+    : "RSVP NO: Sorry, we won't be able to make it to the White Elephant Party.";
+
+  if (isIOS || isAndroid) {
+    window.location.href = "sms:" + HOST_PHONE + sep + "body=" + encodeURIComponent(msg);
+  } else {
+    var note = document.getElementById('desktop-note');
+    note.style.display = 'block';
+    note.innerHTML = "On a computer? Text <strong>" + HOST_PHONE + "</strong>:<br><em>\"" + msg + "\"</em>";
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(msg);
+      note.innerHTML += "<br><strong>(Copied to your clipboard!)</strong>";
+    }
+  }
+}
+
+function downloadCalendar() {
+  var icsContent = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//White Elephant Party//EN",
+    "BEGIN:VEVENT",
+    "DTSTART:20270115T183000",
+    "DTEND:20270115T213000",
+    "SUMMARY:White Elephant Party (Lost & Undeliverable)",
+    "LOCATION:The Kitchen Residence",
+    "DESCRIPTION:Bundle of lost and undeliverable packages! $23 per couple. Bring a treat or snack to share!",
+    "END:VEVENT",
+    "END:VCALENDAR"
+  ].join("\r\n");
+
+  var blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = "White-Elephant-Party.ics";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
 }
 
 var canvas = document.getElementById('scene');
@@ -122,70 +167,63 @@ function resetState() {
 }
 
 function spawnPackage(x, y, isLetter) {
-  packages.push({
-    x: x,
-    y: y,
-    vx: (Math.random() - 0.7) * 8,
-    vy: -Math.random() * 8 - 3,
-    angle: Math.random() * Math.PI * 2,
-    vAngle: (Math.random() - 0.5) * 0.3,
-    isLetter: isLetter,
-    w: isLetter ? 24 : 26 + Math.random() * 14,
-    h: isLetter ? 15 : 22 + Math.random() * 12,
-    landed: false
-  });
+packages.push({
+x: x,
+y: y,
+vx: (Math.random() - 0.7) * 8,
+vy: -Math.random() * 8 - 3,
+angle: Math.random() * Math.PI * 2,
+vAngle: (Math.random() - 0.5) * 0.3,
+isLetter: isLetter,
+w: isLetter ? 24 : 26 + Math.random() * 14,
+h: isLetter ? 15 : 22 + Math.random() * 12,
+landed: false
+});
 }
-
 function drawBackground() {
-  var skyGrad = ctx.createLinearGradient(0, 0, 0, groundY);
-  skyGrad.addColorStop(0, '#56CCF2');
-  skyGrad.addColorStop(1, '#B2EBF2');
-  ctx.fillStyle = skyGrad;
-  ctx.fillRect(0, 0, width, groundY);
-
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
-  cloudX = (cloudX + 0.3) % (width + 200);
-  drawCloud(cloudX - 100, height * 0.15, 1);
-  drawCloud((cloudX + width * 0.5) % (width + 200) - 100, height * 0.25, 0.8);
-
-  ctx.fillStyle = '#4CAF50';
-  ctx.fillRect(0, groundY - 10, width, height - groundY + 10);
-
-  ctx.fillStyle = '#424242';
-  ctx.fillRect(0, groundY, width, height * 0.14);
-
-  ctx.fillStyle = '#FFD54F';
-  for (var i = 0; i < width; i += 60) {
-    ctx.fillRect(i, groundY + (height * 0.065), 30, 5);
-  }
-
-  var spacing = 260;
-  for (var x = 60; x < width; x += spacing) {
-    ctx.fillStyle = '#FFE0B2';
-    ctx.fillRect(x, groundY - 95, 80, 75);
-    ctx.fillStyle = '#D84315';
-    ctx.beginPath();
-    ctx.moveTo(x - 10, groundY - 95);
-    ctx.lineTo(x + 40, groundY - 135);
-    ctx.lineTo(x + 90, groundY - 95);
-    ctx.fill();
-    ctx.fillStyle = '#5D4037';
-    ctx.fillRect(x + 105, groundY - 35, 5, 35);
-    ctx.fillStyle = '#1565C0';
-    ctx.fillRect(x + 98, groundY - 45, 20, 12);
-  }
+var skyGrad = ctx.createLinearGradient(0, 0, 0, groundY);
+skyGrad.addColorStop(0, '#56CCF2');
+skyGrad.addColorStop(1, '#B2EBF2');
+ctx.fillStyle = skyGrad;
+ctx.fillRect(0, 0, width, groundY);
+ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+cloudX = (cloudX + 0.3) % (width + 200);
+drawCloud(cloudX - 100, height * 0.15, 1);
+drawCloud((cloudX + width * 0.5) % (width + 200) - 100, height * 0.25, 0.8);
+ctx.fillStyle = '#4CAF50';
+ctx.fillRect(0, groundY - 10, width, height - groundY + 10);
+ctx.fillStyle = '#424242';
+ctx.fillRect(0, groundY, width, height * 0.14);
+ctx.fillStyle = '#FFD54F';
+for (var i = 0; i < width; i += 60) {
+ctx.fillRect(i, groundY + (height * 0.065), 30, 5);
 }
-
+var spacing = 260;
+for (var x = 60; x < width; x += spacing) {
+ctx.fillStyle = '#FFE0B2';
+ctx.fillRect(x, groundY - 95, 80, 75);
+ctx.fillStyle = '#D84315';
+ctx.beginPath();
+ctx.moveTo(x - 10, groundY - 95);
+ctx.lineTo(x + 40, groundY - 135);
+ctx.lineTo(x + 90, groundY - 95);
+ctx.fill();
+ctx.fillStyle = '#5D4037';
+ctx.fillRect(x + 105, groundY - 35, 5, 35);
+ctx.fillStyle = '#1565C0';
+ctx.fillRect(x + 98, groundY - 45, 20, 12);
+}
+}
 function drawCloud(x, y, scale) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(scale, scale);
-  ctx.beginPath();
-  ctx.arc(0, 0, 25, 0, Math.PI * 2);
-  ctx.arc(25, -10, 30, 0, Math.PI * 2);
-  ctx.arc(55, 0, 25, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.restore();
+ctx.save();
+ctx.translate(x, y);
+ctx.scale(scale, scale);
+ctx.beginPath();
+ctx.arc(0, 0, 25, 0, Math.PI * 2);
+ctx.arc(25, -10, 30, 0, Math.PI * 2);
+ctx.arc(55, 0, 25, 0, Math.PI * 2);
+ctx.fill();
+ctx.restore();
 }
 function drawTruck(t) {
 ctx.save();
@@ -332,6 +370,7 @@ drawTruck(truck);
 }
 requestAnimationFrame(loop);
 }
+
 resetState();
 loop();
 </script>
