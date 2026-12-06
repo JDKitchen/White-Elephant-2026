@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <!-- Open Graph tags for nice text message link previews -->
     <meta property="og:title" content="SPECIAL DELIVERY: You're Invited!">
     <meta property="og:description" content="Tap to open your official White Elephant Party invitation...">
     <title>White Elephant Party Invitation</title>
@@ -13,22 +12,22 @@
             margin: 0;
             padding: 0;
         }
-        body, html {
+        html, body {
             width: 100%;
             height: 100%;
             overflow: hidden;
-            background-color: #87CEEB; /* Sky blue */
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #87CEEB;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
         }
-        canvas {
+        #scene {
             display: block;
-            width: 100%;
-            height: 100%;
+            width: 100vw;
+            height: 100vh;
         }
 
         /* Floating Final Envelope */
         #envelope-container {
-            position: absolute;
+            position: fixed;
             top: -150px;
             left: 50%;
             transform: translateX(-50%);
@@ -87,7 +86,6 @@
             transform: rotate(-5deg);
         }
 
-        /* Floating Animation */
         @keyframes floatDown {
             0% { top: -120px; transform: translateX(-50%) rotate(0deg); }
             25% { top: 15%; transform: translateX(-20%) rotate(15deg); }
@@ -108,7 +106,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.7);
+            background: rgba(0, 0, 0, 0.72);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -128,12 +126,12 @@
             background: #fffdf9;
             max-width: 450px;
             width: 100%;
-            max-height: 90vh;
+            max-height: 92vh;
             overflow-y: auto;
             border-radius: 12px;
-            padding: 25px 20px;
+            padding: 22px 18px;
             box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-            border: 4px solid #004B87; /* USPS Blue */
+            border: 4px solid #004B87;
             position: relative;
             transform: scale(0.7);
             transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
@@ -158,7 +156,7 @@
                 #ffffff 45px,
                 #ffffff 60px
             );
-            margin-bottom: 15px;
+            margin-bottom: 12px;
             border-radius: 2px;
         }
 
@@ -168,70 +166,112 @@
             border: 2px solid #DA291C;
             padding: 3px 10px;
             font-weight: 800;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             letter-spacing: 1.5px;
             text-transform: uppercase;
             transform: rotate(-2deg);
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         h1 {
             color: #004B87;
-            font-size: 1.7rem;
-            margin-bottom: 15px;
+            font-size: 1.65rem;
+            margin-bottom: 12px;
             line-height: 1.2;
         }
 
         .details-box {
             background: #f0f4f8;
             border-radius: 8px;
-            padding: 12px;
-            margin-bottom: 15px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
             text-align: left;
             border-left: 4px solid #DA291C;
         }
 
         .details-box p {
-            margin: 6px 0;
-            font-size: 1rem;
+            margin: 5px 0;
+            font-size: 0.98rem;
             color: #222;
         }
 
         .story-text {
-            font-size: 0.98rem;
-            line-height: 1.5;
+            font-size: 0.95rem;
+            line-height: 1.45;
             color: #333;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
             text-align: left;
         }
 
         .highlight-box {
             background: #fff3cd;
             border: 1px dashed #d39e00;
-            padding: 12px;
+            padding: 10px;
             border-radius: 8px;
-            margin-bottom: 15px;
+            margin-bottom: 14px;
             font-weight: 600;
             color: #664d03;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
         }
 
-        .rsvp-footer {
-            font-size: 1.15rem;
+        .rsvp-section {
+            margin-top: 8px;
+            padding-top: 12px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .rsvp-title {
+            font-size: 1.05rem;
             font-weight: 800;
             color: #DA291C;
-            margin-top: 10px;
+            margin-bottom: 10px;
             text-transform: uppercase;
         }
 
+        .rsvp-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-rsvp {
+            flex: 1;
+            min-width: 140px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        .btn-rsvp:active {
+            transform: scale(0.96);
+        }
+
+        .btn-yes {
+            background-color: #2E7D32;
+            color: #ffffff;
+            border: 2px solid #1B5E20;
+        }
+
+        .btn-no {
+            background-color: #f5f5f5;
+            color: #424242;
+            border: 2px solid #bdbdbd;
+        }
+
         .replay-btn {
-            margin-top: 18px;
-            background: #004B87;
-            color: white;
-            border: none;
-            padding: 8px 16px;
+            margin-top: 16px;
+            background: none;
+            color: #004B87;
+            border: 1px solid #004B87;
+            padding: 6px 14px;
             border-radius: 20px;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             cursor: pointer;
         }
     </style>
@@ -270,8 +310,12 @@
                 🥨 Also bring a treat or snack to share!!
             </div>
 
-            <div class="rsvp-footer">
-                If you’re able to come RSVP ASAP!
+            <div class="rsvp-section">
+                <div class="rsvp-title">If you’re able to come RSVP ASAP!</div>
+                <div class="rsvp-buttons">
+                    <a id="rsvp-yes-link" class="btn-rsvp btn-yes" href="#">✅ YES! We're in!</a>
+                    <a id="rsvp-no-link" class="btn-rsvp btn-no" href="#">❌ Can't make it</a>
+                </div>
             </div>
 
             <button class="replay-btn" onclick="replayAnimation()">↻ Replay Animation</button>
@@ -279,59 +323,12 @@
     </div>
 
     <script>
-        const canvas = document.getElementById('scene');
-        const ctx = canvas.getContext('2d');
-        const envelopeEl = document.getElementById('envelope-container');
-        const modalEl = document.getElementById('invitation-modal');
+        // ==========================================
+        // REPLACE WITH YOUR 10-DIGIT PHONE NUMBER:
+        const HOST_PHONE = "5551234567";
+        // ==========================================
 
-        let width, height, groundY;
-        let animationFrameId;
-        let startTime;
-        let packages = [];
-        let cloudX = 0;
-        let finalLetterTriggered = false;
-        let inviteOpened = false;
-
-        function resize() {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
-            groundY = height * 0.78;
-        }
-        window.addEventListener('resize', resize);
-        resize();
-
-        // Truck state
-        let truck = {
-            x: -200,
-            y: 0,
-            speed: 3,
-            angle: 0,
-            state: 'calm', // 'calm', 'mad', 'postal', 'gone'
-            bounce: 0
-        };
-
-        function resetState() {
-            startTime = performance.now();
-            truck = {
-                x: -180,
-                y: groundY - 75,
-                speed: Math.max(2.5, width / 280),
-                angle: 0,
-                state: 'calm',
-                bounce: 0
-            };
-            packages = [];
-            finalLetterTriggered = false;
-            inviteOpened = false;
-            envelopeEl.classList.remove('floating');
-            envelopeEl.style.display = 'none';
-            modalEl.classList.remove('open');
-        }
-
-        function spawnPackage(x, y, isLetter = false) {
-            packages.push({
-                x: x,
-                y: y,
-                vx: (Math.random() - 0.7) * 8,
-                vy: -Math.random() * 8 - 3,
-                angle: Math.random() * Math.PI * 2,
+        function setupRsvpLinks() {
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+            const sep = isIOS ? '&' : '?';
+            const yesMsg = encodeURIComponent("RSVP YES! Count us in for the White Elephant Party on 1/15/2027!");
